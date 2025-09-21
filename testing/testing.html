@@ -1,0 +1,494 @@
+<template>
+    <div class="container">
+        <h1 class="new-line-item-headline">New Line Item</h1>
+        
+        <div class="line-item-detail-container">
+            <div class="lidnli-wrapper">
+                <div class="lidnli" onclick={toggleAccordion}>
+                    <h4>Line Item Detail</h4>
+                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M16 10L12 14L8 10" stroke="#EF1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="lidnli-content">
+                    <div class="lid-fields">
+                        <label for="name"><strong>Name</strong><span class="required-star">*</span></label>
+                        <input type="text" id="name" placeholder="Defaultlineitem784" onchange={handleNameChange} value={lineItemName}>
+                    </div>
+                    
+                    <div class="lid-fields">
+                        <label for="description"><strong>Description</strong></label>
+                        <textarea id="description" onchange={handleDescriptionChange}>{lineItemDescription}</textarea>
+                    </div>
+
+                    <div class="radio-buttons-container">
+                        <span class="label line-item-type-label"><strong>Line Item Type</strong></span>
+                        <div class="custom-radio-group">
+                            <label class="custom-radio" data-value="Material & Service">
+                                <input type="radio" name="lineItemType" value="Material & Service" onchange={handleLineItemTypeChange}>
+                                <span class="dot"></span>
+                                <span class="button-label">Material & Service</span>
+                            </label>
+                            <label class="custom-radio" data-value="Material">
+                                <input type="radio" name="lineItemType" value="Material" onchange={handleLineItemTypeChange}>
+                                <span class="dot"></span>
+                                <span class="button-label">Material</span>
+                            </label>
+                            <label class="custom-radio" data-value="Service">
+                                <input type="radio" name="lineItemType" value="Service" onchange={handleLineItemTypeChange}>
+                                <span class="dot"></span>
+                                <span class="button-label">Service</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <template if:true={showMaterialAndService}>
+                        <div class="material-service-container">
+                            <div class="lidnli-wrapper">
+                                <div class="lidnli" onclick={toggleAccordion}>
+                                    <h4><strong>1. Material</strong></h4>
+                                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M16 10L12 14L8 10" stroke="#EF1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div class="lidnli-content">
+                                    <div class="lid-fields">
+                                        <label for="product"><strong>Product</strong><span class="required-star">*</span></label>
+                                        <input type="text" id="product-combined" placeholder="" onchange={handleProductCombinedChange} value={productCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="unit-of-measurement"><strong>Unit of Measurement</strong></label>
+                                        <input type="text" id="unit-of-measurement-combined" placeholder="" onchange={handleUnitOfMeasurementCombinedChange} value={unitOfMeasurementCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="product-cost"><strong>Product Cost (£)</strong></label>
+                                        <input type="number" id="product-cost-combined" placeholder="0" onchange={handleProductCostCombinedChange} value={productCostCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="retail-price"><strong>Retail Price (£)</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="retailPriceCombined" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="retail-price-combined" placeholder="0" onchange={handleRetailPriceCombinedChange} value={retailPriceCombined}>
+                                            <button class="control-btn plus-btn" data-field="retailPriceCombined" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="no-of-items"><strong>No. of Items</strong><span class="required-star">*</span></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="noOfItemsCombined" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="no-of-items-combined" placeholder="0" onchange={handleNoOfItemsCombinedChange} value={noOfItemsCombined}>
+                                            <button class="control-btn plus-btn" data-field="noOfItemsCombined" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="total-price"><strong>Total Price (£)</strong></label>
+                                        <input type="number" id="total-price-combined" placeholder="0" readonly value={totalPriceCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="total-product-cost"><strong>Total Product Cost (£)</strong></label>
+                                        <input type="number" id="total-product-cost-combined" placeholder="0" readonly value={totalProductCostCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="discount-percentage"><strong>Discount %</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="discountPercentageCombined" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="discount-percentage-combined" placeholder="0" onchange={handleDiscountPercentageCombinedChange} value={discountPercentageCombined}>
+                                            <button class="control-btn plus-btn" data-field="discountPercentageCombined" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="discount-pounds"><strong>Discount (£)</strong></label>
+                                        <input type="number" id="discount-pounds-combined" placeholder="0" onchange={handleDiscountPoundsCombinedChange} value={discountPoundsCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="sub-total"><strong>Sub Total (£)</strong></label>
+                                        <input type="number" id="sub-total-combined" placeholder="0" readonly value={subTotalCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="tax"><strong>Tax (£)</strong></label>
+                                        <input type="number" id="tax-combined" placeholder="0" onchange={handleTaxCombinedChange} value={taxCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="other-fixed-cost"><strong>Other Fixed Cost (£)</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="otherFixedCostCombined" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="other-fixed-cost-combined" placeholder="0" onchange={handleOtherFixedCostCombinedChange} value={otherFixedCostCombined}>
+                                            <button class="control-btn plus-btn" data-field="otherFixedCostCombined" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="total-product-price"><strong>Total Product Price (£)</strong></label>
+                                        <input type="number" id="total-product-price-combined" placeholder="0" readonly value={totalProductPriceCombined}>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lidnli-wrapper">
+                                <div class="lidnli" onclick={toggleAccordion}>
+                                    <h4><strong>2. Service</strong></h4>
+                                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M16 10L12 14L8 10" stroke="#EF1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div class="lidnli-content">
+                                    <div class="lid-fields">
+                                        <label for="service-name"><strong>Service</strong><span class="required-star">*</span></label>
+                                        <input type="text" id="service-name-combined" placeholder="" onchange={handleServiceNameCombinedChange} value={serviceNameCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="unit-of-measurement"><strong>Unit of Measurement</strong></label>
+                                        <input type="text" id="service-unit-of-measurement-combined" placeholder="" onchange={handleServiceUnitOfMeasurementCombinedChange} value={serviceUnitOfMeasurementCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-cost"><strong>Service Cost (£)</strong></label>
+                                        <input type="number" id="service-cost-combined" placeholder="0" onchange={handleServiceCostCombinedChange} value={serviceCostCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-retail-price"><strong>Retail Price (£)</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="serviceRetailPriceCombined" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="service-retail-price-combined" placeholder="0" onchange={handleServiceRetailPriceCombinedChange} value={serviceRetailPriceCombined}>
+                                            <button class="control-btn plus-btn" data-field="serviceRetailPriceCombined" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="no-of-items"><strong>No. of Items</strong><span class="required-star">*</span></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="serviceNoOfItemsCombined" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="service-no-of-items-combined" placeholder="0" onchange={handleServiceNoOfItemsCombinedChange} value={serviceNoOfItemsCombined}>
+                                            <button class="control-btn plus-btn" data-field="serviceNoOfItemsCombined" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-total-price"><strong>Total Price (£)</strong></label>
+                                        <input type="number" id="service-total-price-combined" placeholder="0" readonly value={serviceTotalPriceCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-total-product-cost"><strong>Total Product Cost (£)</strong></label>
+                                        <input type="number" id="service-total-product-cost-combined" placeholder="0" readonly value={serviceTotalProductCostCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-discount-percentage"><strong>Discount %</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="serviceDiscountPercentageCombined" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="service-discount-percentage-combined" placeholder="0" onchange={handleServiceDiscountPercentageCombinedChange} value={serviceDiscountPercentageCombined}>
+                                            <button class="control-btn plus-btn" data-field="serviceDiscountPercentageCombined" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-discount-pounds"><strong>Discount (£)</strong></label>
+                                        <input type="number" id="service-discount-pounds-combined" placeholder="0" onchange={handleServiceDiscountPoundsCombinedChange} value={serviceDiscountPoundsCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-sub-total"><strong>Sub Total (£)</strong></label>
+                                        <input type="number" id="service-sub-total-combined" placeholder="0" readonly value={serviceSubTotalCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-tax"><strong>Tax (£)</strong></label>
+                                        <input type="number" id="service-tax-combined" placeholder="0" onchange={handleServiceTaxCombinedChange} value={serviceTaxCombined}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-other-fixed-cost"><strong>Other Fixed Cost (£)</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="serviceOtherFixedCostCombined" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="service-other-fixed-cost-combined" placeholder="0" onchange={handleServiceOtherFixedCostCombinedChange} value={serviceOtherFixedCostCombined}>
+                                            <button class="control-btn plus-btn" data-field="serviceOtherFixedCostCombined" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="total-service-price"><strong>Total Service Price (£)</strong></label>
+                                        <input type="number" id="total-service-price-combined" placeholder="0" readonly value={totalServicePriceCombined}>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={showMaterial}>
+                        <div class="material-service-container">
+                            <div class="lidnli-wrapper">
+                                <div class="lidnli" onclick={toggleAccordion}>
+                                    <h4><strong>1. Material</strong></h4>
+                                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M16 10L12 14L8 10" stroke="#EF1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div class="lidnli-content">
+                                    <div class="lid-fields">
+                                        <label for="product"><strong>Product</strong><span class="required-star">*</span></label>
+                                        <input type="text" id="product" placeholder="" onchange={handleProductChange} value={product}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="unit-of-measurement"><strong>Unit of Measurement</strong></label>
+                                        <input type="text" id="unit-of-measurement" placeholder="" onchange={handleUnitOfMeasurementChange} value={unitOfMeasurement}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="product-cost"><strong>Product Cost (£)</strong></label>
+                                        <input type="number" id="product-cost" placeholder="0" onchange={handleProductCostChange} value={productCost}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="retail-price"><strong>Retail Price (£)</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="retailPrice" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="retail-price" placeholder="0" onchange={handleRetailPriceChange} value={retailPrice}>
+                                            <button class="control-btn plus-btn" data-field="retailPrice" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="no-of-items"><strong>No. of Items</strong><span class="required-star">*</span></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="noOfItems" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="no-of-items" placeholder="0" onchange={handleNoOfItemsChange} value={noOfItems}>
+                                            <button class="control-btn plus-btn" data-field="noOfItems" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="total-price"><strong>Total Price (£)</strong></label>
+                                        <input type="number" id="total-price-material" placeholder="0" readonly value={totalPriceMaterial}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="total-product-cost"><strong>Total Product Cost (£)</strong></label>
+                                        <input type="number" id="total-product-cost-material" placeholder="0" readonly value={totalProductCostMaterial}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="discount-percentage"><strong>Discount %</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="discountPercentage" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="discount-percentage" placeholder="0" onchange={handleDiscountPercentageChange} value={discountPercentage}>
+                                            <button class="control-btn plus-btn" data-field="discountPercentage" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="discount-pounds"><strong>Discount (£)</strong></label>
+                                        <input type="number" id="discount-pounds" placeholder="0" onchange={handleDiscountPoundsChange} value={discountPounds}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="sub-total"><strong>Sub Total (£)</strong></label>
+                                        <input type="number" id="sub-total" placeholder="0" readonly value={subTotal}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="tax"><strong>Tax (£)</strong></label>
+                                        <input type="number" id="tax" placeholder="0" onchange={handleTaxChange} value={tax}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="other-fixed-cost"><strong>Other Fixed Cost (£)</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="otherFixedCost" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="other-fixed-cost" placeholder="0" onchange={handleOtherFixedCostChange} value={otherFixedCost}>
+                                            <button class="control-btn plus-btn" data-field="otherFixedCost" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="total-product-price"><strong>Total Product Price (£)</strong></label>
+                                        <input type="number" id="total-product-price-material" placeholder="0" readonly value={totalProductPriceMaterial}>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                    <template if:true={showService}>
+                        <div class="material-service-container">
+                            <div class="lidnli-wrapper">
+                                <div class="lidnli" onclick={toggleAccordion}>
+                                    <h4><strong>2. Service</strong></h4>
+                                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <path d="M16 10L12 14L8 10" stroke="#EF1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </div>
+                                <div class="lidnli-content">
+                                    <div class="lid-fields">
+                                        <label for="service-name"><strong>Service</strong><span class="required-star">*</span></label>
+                                        <input type="text" id="service-name" placeholder="" onchange={handleServiceNameChange} value={serviceName}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="unit-of-measurement"><strong>Unit of Measurement</strong></label>
+                                        <input type="text" id="service-unit-of-measurement" placeholder="" onchange={handleServiceUnitOfMeasurementChange} value={serviceUnitOfMeasurement}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-cost"><strong>Service Cost (£)</strong></label>
+                                        <input type="number" id="service-cost" placeholder="0" onchange={handleServiceCostChange} value={serviceCost}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-retail-price"><strong>Retail Price (£)</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="serviceRetailPrice" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="service-retail-price" placeholder="0" onchange={handleServiceRetailPriceChange} value={serviceRetailPrice}>
+                                            <button class="control-btn plus-btn" data-field="serviceRetailPrice" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="no-of-items"><strong>No. of Items</strong><span class="required-star">*</span></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="serviceNoOfItems" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="service-no-of-items" placeholder="0" onchange={handleServiceNoOfItemsChange} value={serviceNoOfItems}>
+                                            <button class="control-btn plus-btn" data-field="serviceNoOfItems" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-total-price"><strong>Total Price (£)</strong></label>
+                                        <input type="number" id="service-total-price" placeholder="0" readonly value={serviceTotalPrice}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-total-product-cost"><strong>Total Product Cost (£)</strong></label>
+                                        <input type="number" id="service-total-product-cost" placeholder="0" readonly value={serviceTotalProductCost}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-discount-percentage"><strong>Discount %</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="serviceDiscountPercentage" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="service-discount-percentage" placeholder="0" onchange={handleServiceDiscountPercentageChange} value={serviceDiscountPercentage}>
+                                            <button class="control-btn plus-btn" data-field="serviceDiscountPercentage" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-discount-pounds"><strong>Discount (£)</strong></label>
+                                        <input type="number" id="service-discount-pounds" placeholder="0" onchange={handleServiceDiscountPoundsChange} value={serviceDiscountPounds}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-sub-total"><strong>Sub Total (£)</strong></label>
+                                        <input type="number" id="service-sub-total" placeholder="0" readonly value={serviceSubTotal}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-tax"><strong>Tax (£)</strong></label>
+                                        <input type="number" id="service-tax" placeholder="0" onchange={handleServiceTaxChange} value={serviceTax}>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="service-other-fixed-cost"><strong>Other Fixed Cost (£)</strong></label>
+                                        <div class="input-with-buttons">
+                                            <button class="control-btn minus-btn" data-field="serviceOtherFixedCost" data-action="decrease" onclick={handleControlButtonClick}>-</button>
+                                            <input type="number" id="service-other-fixed-cost" placeholder="0" onchange={handleServiceOtherFixedCostChange} value={serviceOtherFixedCost}>
+                                            <button class="control-btn plus-btn" data-field="serviceOtherFixedCost" data-action="increase" onclick={handleControlButtonClick}>+</button>
+                                        </div>
+                                    </div>
+                                    <div class="lid-fields">
+                                        <label for="total-service-price"><strong>Total Service Price (£)</strong></label>
+                                        <input type="number" id="total-service-price" placeholder="0" readonly value={totalServicePrice}>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+
+            <div class="lidnli-wrapper measurement-container">
+                <div class="lidnli measurement-header" onclick={toggleAccordion}>
+                    <h4>Measurement Info</h4>
+                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M16 10L12 14L8 10" stroke="#EF1C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="lidnli-content msinner">
+                    <div class="radio-buttons-container smaller-radios">
+                        <div class="custom-radio-group">
+                            <label class="custom-radio" data-value="Length">
+                                <input type="radio" name="measurementType" value="Length" onchange={handleMeasurementTypeChange}>
+                                <span class="dot"></span>
+                                <span class="button-label">Length</span>
+                            </label>
+                            <label class="custom-radio" data-value="Area">
+                                <input type="radio" name="measurementType" value="Area" onchange={handleMeasurementTypeChange}>
+                                <span class="dot"></span>
+                                <span class="button-label">Area</span>
+                            </label>
+                            <label class="custom-radio" data-value="Volume">
+                                <input type="radio" name="measurementType" value="Volume" onchange={handleMeasurementTypeChange}>
+                                <span class="dot"></span>
+                                <span class="button-label">Volume</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <template if:true={showLength}>
+                        <div class="lid-fields">
+                            <label for="length-val"><strong>Length (ft)</strong></label>
+                            <div class="lenftwrapper">
+                                <input type="number" id="length-val" placeholder="0" onchange={handleLengthChange} value={lengthVal}>
+                            </div>
+                        </div>
+                    </template>
+
+                    <template if:true={showArea}>
+                        <div class="area-button-group">
+                            <button class="area-unit-btn left-btn" onclick={handleAreaUnitClick} data-unit="circle">Circle</button>
+                            <button class="area-unit-btn middle-btn" onclick={handleAreaUnitClick} data-unit="square">Square</button>
+                            <button class="area-unit-btn right-btn" onclick={handleAreaUnitClick} data-unit="other">Other</button>
+                        </div>
+                        <template if:true={showCircleFields}>
+                            <div class="lid-fields">
+                                <label for="circle-area"><strong>Area</strong></label>
+                                <input type="number" id="circle-area" placeholder="0" onchange={handleCircleAreaChange} value={areaOfCircle}>
+                            </div>
+                            <div class="lid-fields">
+                                <label for="circle-radius"><strong>Radius</strong></label>
+                                <input type="number" id="circle-radius" placeholder="0" onchange={handleCircleRadiusChange} value={radiusOfCircle}>
+                            </div>
+                        </template>
+                        <template if:true={showSquareFields}>
+                            <div class="lid-fields">
+                                <label for="square-length"><strong>Length</strong></label>
+                                <input type="number" id="square-length" placeholder="0" onchange={handleSquareLengthChange} value={lengthOfSquare}>
+                            </div>
+                            <div class="lid-fields">
+                                <label for="square-width"><strong>Width</strong></label>
+                                <input type="number" id="square-width" placeholder="0" onchange={handleSquareWidthChange} value={widthOfSquare}>
+                            </div>
+                            <div class="lid-fields">
+                                <label for="square-area"><strong>Area</strong></label>
+                                <input type="number" id="square-area" placeholder="0" onchange={handleSquareAreaChange} value={areaOfSquare}>
+                            </div>
+                        </template>
+                        <template if:true={showOtherFields}>
+                            <div class="lid-fields">
+                                <label for="other-radius"><strong>Radius</strong></label>
+                                <input type="number" id="other-radius" placeholder="0" onchange={handleOtherRadiusChange} value={radiusOfOther}>
+                            </div>
+                            <div class="lid-fields">
+                                <label for="other-length"><strong>Length</strong></label>
+                                <input type="number" id="other-length" placeholder="0" onchange={handleOtherLengthChange} value={lengthOfOther}>
+                            </div>
+                            <div class="lid-fields">
+                                <label for="other-width"><strong>Width</strong></label>
+                                <input type="number" id="other-width" placeholder="0" onchange={handleOtherWidthChange} value={widthOfOther}>
+                            </div>
+                            <div class="lid-fields">
+                                <label for="other-height"><strong>Height</strong></label>
+                                <input type="number" id="other-height" placeholder="0" onchange={handleOtherHeightChange} value={heightOfOther}>
+                            </div>
+                            <div class="lid-fields">
+                                <label for="other-area"><strong>Area</strong></label>
+                                <input type="number" id="other-area" placeholder="0" onchange={handleOtherAreaChange} value={areaOfOther}>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={showVolume}>
+                        <div class="lid-fields">
+                            <label for="volume-length"><strong>Length</strong></label>
+                            <input type="number" id="volume-length" placeholder="0" onchange={handleVolumeLengthChange} value={lengthOfVolume}>
+                        </div>
+                        <div class="lid-fields">
+                            <label for="volume-width"><strong>Width</strong></label>
+                            <input type="number" id="volume-width" placeholder="0" onchange={handleVolumeWidthChange} value={widthOfVolume}>
+                        </div>
+                        <div class="lid-fields">
+                            <label for="volume-height"><strong>Height</strong></label>
+                            <input type="number" id="volume-height" placeholder="0" onchange={handleVolumeHeightChange} value={heightOfVolume}>
+                        </div>
+                        <div class="lid-fields">
+                            <label for="volume-val"><strong>Volume</strong></label>
+                            <input type="number" id="volume-val" placeholder="0" onchange={handleVolumeChange} value={volumeOfVolume}>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </div>
+
+        <div class="casbtn">
+            <button class="slds-button cancel-btn">Cancel</button>
+            <button class="slds-button save-btn">Save</button>
+        </div>
+
+    <!-- Footer Starts from here -->
+
+
+    </div>
+</template>

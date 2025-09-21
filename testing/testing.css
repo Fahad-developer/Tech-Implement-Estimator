@@ -1,0 +1,425 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+}
+
+
+
+.container {
+    width: 1200px;
+    margin: 0 auto;
+    background-color: #fff;
+}
+
+h1, h4 {
+    font-family: 'Poppins', sans-serif;
+    color: #000;
+}
+
+.new-line-item-headline {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 48px;
+    letter-spacing: -0.01em;
+    color: #000;
+    margin-bottom: 50px;
+}
+
+.line-item-detail-container {
+    width: 600px;
+    margin: 0 auto;
+}
+
+.lidnli-wrapper {
+    margin-bottom: 25px;
+}
+
+.lidnli {
+    background: transparent;
+    border-radius: 12px;
+    padding: 24px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0px 4px 40px rgba(0, 0, 0, 0.08);
+}
+
+.lidnli h4 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 30px;
+    letter-spacing: 0em;
+    color: #000;
+}
+
+.accordion-icon {
+    transition: transform 0.3s ease;
+}
+
+.accordion-icon.rotate {
+    transform: rotate(180deg);
+}
+
+.lidnli-content {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.3s ease;
+    border-radius: 0 0 12px 12px;
+    background: #fff;
+    padding: 0 24px;
+    border: 1px solid #ccc;
+    border-top: none;
+}
+
+.lidnli-content.open {
+    height: auto;
+    padding: 32px 24px 40px 24px;
+}
+
+.lid-fields {
+    margin-bottom: 25px;
+}
+
+.lid-fields label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #000;
+}
+
+.lid-fields input, .lid-fields textarea {
+    width: 100%;
+    padding: 12px 18px;
+    border: 3px solid #ccc;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    background-color: transparent;
+}
+
+.lid-fields input:focus, .lid-fields textarea:focus {
+    border-color: #000;
+    outline: none;
+}
+
+.lid-fields textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.required-star {
+    color: #EF1C1C;
+    margin-left: 5px;
+}
+
+.radio-buttons-container {
+    margin-top: 35px;
+}
+
+.line-item-type-label {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.custom-radio-group {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 15px;
+}
+
+.custom-radio {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border-radius: 50px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box, linear-gradient(to right, #4597d6, #7b68ee) border-box;
+    white-space: nowrap;
+    justify-content: flex-start;
+}
+
+.custom-radio:hover {
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.custom-radio.active {
+    background: linear-gradient(#4597d6, #4597d6) padding-box, linear-gradient(to right, #4597d6, #7b68ee) border-box;
+    color: #fff;
+    box-shadow: none;
+}
+
+.custom-radio input[type="radio"] {
+    display: none;
+}
+
+.dot {
+    height: 15px;
+    width: 15px;
+    background-color: #fff;
+    border-radius: 50%;
+    border: 2px solid #C4C4C4;
+    margin-right: 15px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.custom-radio.active .dot {
+    background-color: #fff;
+    border-color: #fff;
+}
+
+.button-label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.custom-radio.active .button-label {
+    color: #fff;
+}
+
+
+.casbtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+/* New styles for nested dropdowns */
+.material-service-container {
+    margin-top: 30px;
+    border-top: 1px solid #ccc;
+    padding-top: 30px;
+}
+
+h4 strong {
+    font-weight: 600;
+}
+
+/* New Styles for fields with buttons */
+.input-with-buttons {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-buttons input {
+    width: 100%;
+    padding: 12px 60px; /* Add padding to prevent text from overlapping with buttons */
+    text-align: center;
+    border: 3px solid #ccc;
+    border-radius: 50px;
+    background-color: transparent;
+}
+
+.input-with-buttons input:focus {
+    border-color: #000;
+    outline: none;
+}
+
+.input-with-buttons .control-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    background-image: linear-gradient(to right, #4597d6, #7b68ee);
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+}
+
+.input-with-buttons .minus-btn {
+    left: 5px;
+}
+
+.input-with-buttons .plus-btn {
+    right: 5px;
+}
+
+/* Fix for the UI issue */
+.input-with-buttons::before,
+.input-with-buttons::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px; /* Adjust to match the button's radius */
+    height: 100%;
+    background-color: white;
+    z-index: 5; /* Lower z-index than the buttons */
+}
+
+.input-with-buttons::before {
+    left: 0;
+    border-radius: 50px 0 0 50px;
+}
+
+.input-with-buttons::after {
+    right: 0;
+    border-radius: 0 50px 50px 0;
+}
+.area-button-group {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 25px;
+    border: 2px solid #ccc;
+    border-radius: 50px;
+    width: 50%; /* Decreased width to 50% */
+    overflow: hidden;
+    padding: 0;
+}
+
+.area-unit-btn {
+    flex-grow: 1;
+    background-color: #fff;
+    color: #000;
+    padding: 10px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    text-align: center;
+    border: none;
+}
+
+.area-unit-btn.active {
+    background-color: #4597d6;
+    color: #fff;
+}
+
+.area-unit-btn.left-btn {
+    border-radius: 50px 0px 0px 50px;
+}
+
+.area-unit-btn.middle-btn {
+    border-radius: 0;
+}
+
+.area-unit-btn.right-btn {
+    border-radius: 0 50px 50px 0;
+}
+
+/* Button Styling from here */
+
+.casbtn {
+    display: flex;
+    gap: 16px; /* buttons ke darmiyan gap */
+    justify-content: center; 
+    align-items: center;
+    margin-top: 40px;
+    margin-bottom: 40px; /* 👈 neeche wali screen ko neeche push karega */
+}
+
+/* Common capsule style */
+.casbtn .slds-button {
+    border-radius: 999px;       /* capsule shape */
+    padding: 6px 28px;          /* slim height + wide width */
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    height: 40px;               /* slim button */
+    min-width: 140px;           /* thoda extra width */
+    display: flex;
+    align-items: center;        /* text vertically center */
+    justify-content: center;    /* text horizontally center */
+    cursor: pointer;
+}
+
+/* Cancel button */
+.casbtn .cancel-btn {
+    background: #e6e9eb;        /* slightly darker gray */
+    color: #000;
+}
+
+/* Save button */
+.casbtn .save-btn {
+    background: #4597d6;        /* blue */
+    color: #fff;
+}
+
+
+
+/* Mobile Responsive */
+
+/* Mobile Responsiveness */
+@media (max-width: 1024px) {
+  .container {
+    width: 100%;       /* container full width */
+    padding: 0 16px;
+  }
+
+  .line-item-detail-container {
+    width: 100%;       /* inner container full width */
+  }
+
+  .area-button-group {
+    width: 100%;       /* button group full width on tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .custom-radio-group {
+    flex-direction: column;  /* stack radios vertically */
+    gap: 12px;
+  }
+
+  .casbtn {
+    flex-direction: column;  /* buttons neeche neeche */
+    gap: 12px;
+  }
+
+  .casbtn .slds-button {
+    width: 100%;   /* buttons full width */
+  }
+
+  .area-button-group {
+    flex-direction: column; 
+    border-radius: 12px;
+    width: 100%;
+  }
+
+  .area-unit-btn {
+    border-radius: 0; /* rectangular buttons */
+    padding: 12px;
+  }
+
+  .input-with-buttons input {
+    padding: 12px 40px; /* thoda kam padding */
+  }
+}
+
+@media (max-width: 480px) {
+  h1, .new-line-item-headline {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .lidnli h4 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .lid-fields label {
+    font-size: 14px;
+  }
+
+  .lid-fields input, .lid-fields textarea {
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}
+
+
+
+/* Footer CSS */
+
